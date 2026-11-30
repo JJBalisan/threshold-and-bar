@@ -4,8 +4,8 @@
 # for threshold-and-bar.
 line-length = 80          # pyguide 3.2
 indent-width = 4          # pyguide 3.4
-target-version = "py39"   # no requires-python; the weekly job runs bare
-                          # `python3`, which may be /usr/bin/python3 (3.9)
+target-version = "py39"   # no requires-python; only tests/ is Python here
+                          # (build_feed.py moved to podcast-kit)
 extend-exclude = [".venv", "vendor", "data", "out", "work", "fixtures"]
 
 [format]
@@ -39,14 +39,12 @@ ignore = [
   "D105", "D107",       # magic methods / __init__ docstrings not required
   "ANN401",             # Any is sometimes unavoidable
   "PLR0913", "PLR2004", # arg-count and magic-number are judgment calls
-  "S101",               # assert is fine in tests (see per-file-ignores)
 ]
 
 [lint.pydocstyle]
 convention = "google"
 
 [lint.isort]
-known-first-party = ["build_feed"]
 combine-as-imports = true
 
 [lint.flake8-tidy-imports]
@@ -60,4 +58,3 @@ max-statements = 50      # ~ pyguide 3.18 "about 40 lines"
 "tests/**" = ["D", "ANN", "S101", "S603", "S607", "PLR", "ARG"]
 "scripts/**" = ["T20"]
 "examples/**" = ["T20", "D"]
-"build_feed.py" = ["T20"]   # its print is the CLI's output

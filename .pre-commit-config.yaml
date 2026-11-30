@@ -24,8 +24,7 @@ repos:
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.45.0
     hooks:
-      - id: markdownlint
-        args: [--disable, MD013, --]   # line length handled by editorconfig
+      - id: markdownlint   # MD013 enforces .editorconfig's 80 columns
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
