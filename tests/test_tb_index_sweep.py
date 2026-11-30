@@ -36,16 +36,15 @@ def _copy_label_after(tmp_path, clicks):
     return out["label"]
 
 
-@pytest.mark.parametrize(
-    "clicks", [[0], [0, 500], [0, 500, 1000], [0, 1900]]
-)
+@pytest.mark.parametrize("clicks", [[0], [0, 500], [0, 500, 1000], [0, 1900]])
 def test_copy_label_returns_to_copy(tmp_path, clicks):
     assert _copy_label_after(tmp_path, clicks) == "Copy"
 
 
 def _feed_descriptions():
     """Maps each feed item's audio path to its description text."""
-    root = ET.parse(tb.REPO_ROOT / "feed.xml").getroot()
+    # The repo's own build output, not untrusted input.
+    root = ET.parse(tb.REPO_ROOT / "feed.xml").getroot()  # noqa: S314
     out = {}
     for item in root.iter("item"):
         url = item.find("enclosure").get("url")
