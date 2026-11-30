@@ -1,8 +1,8 @@
 # Google-style gate for every repo.
 # Install once per clone: `uvx pre-commit install`
 # Generated and binary files are left alone: feed.xml is build output, and
-# audio/ and cover.jpg are published media.
-exclude: ^(audio/|cover\.jpg$|feed\.xml$)
+# audio/ and the cover images are published media.
+exclude: ^(audio/|cover(-440)?\.jpg$|feed\.xml$)
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.10
