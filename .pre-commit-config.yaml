@@ -1,8 +1,8 @@
 # Google-style gate for every repo.
 # Install once per clone: `uvx pre-commit install`
 # Generated and binary files are left alone: feed.xml is build output, and
-# audio/ and cover.jpg are published media.
-exclude: ^(audio/|cover\.jpg$|feed\.xml$)
+# audio/ and the cover images are published media.
+exclude: ^(audio/|cover(-440)?\.jpg$|feed\.xml$)
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.10
@@ -24,8 +24,7 @@ repos:
   - repo: https://github.com/igorshubovych/markdownlint-cli
     rev: v0.45.0
     hooks:
-      - id: markdownlint
-        args: [--disable, MD013, --]   # line length handled by editorconfig
+      - id: markdownlint   # MD013 enforces .editorconfig's 80 columns
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:

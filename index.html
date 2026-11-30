@@ -47,6 +47,7 @@
   .epmeta .no{color:var(--accent)}
   .eptitle{font-family:var(--cond); font-weight:600; font-size:1.22rem; line-height:1.25;}
   .epdesc{color:var(--muted); font-size:.94rem}
+  .epcredit{color:var(--muted); font-size:.8rem; overflow-wrap:anywhere}
   audio{width:100%; margin-top:6px}
   .cover{display:block; width:220px; max-width:60%; height:auto; margin-bottom:24px}
   footer{margin-top:56px; padding-top:22px; border-top:1px solid var(--rule); color:var(--muted); font-size:.85rem;}
@@ -54,8 +55,8 @@
 </head>
 <body>
 <div class="wrap">
-  <img class="cover" src="cover.jpg" width="220" height="220" alt="Threshold &amp; Bar cover art">
-  <p class="eyebrow">Private feed &middot; weekly, Wednesdays 18:00</p>
+  <img class="cover" src="cover-440.jpg" width="220" height="220" alt="Threshold &amp; Bar cover art">
+  <p class="eyebrow">Private feed &middot; weekly, Wednesday afternoons (London)</p>
   <h1>Threshold &amp; Bar</h1>
   <p class="standfirst">Middle- and long-distance running science, hybrid training for running and triathlon, and strength sports &mdash; read from the literature and from a fixed set of sources each week.</p>
 
@@ -68,11 +69,17 @@
   </div>
 
   <section class="steps">
-    <h2>Adding it to Pocket Casts</h2>
+    <h2>Adding it to your podcast app</h2>
     <ol>
       <li>Copy the feed URL above.</li>
-      <li>Open Pocket Casts and go to the <strong>Discover</strong> or <strong>Podcasts</strong> screen.</li>
-      <li>Paste the URL into the search bar and subscribe to the podcast that appears. Overcast, Apple Podcasts and most other apps work the same way.</li>
+      <li>Pocket Casts: paste the URL into the search bar on the
+        <strong>Discover</strong> or <strong>Podcasts</strong> screen and
+        subscribe to the podcast that appears.</li>
+      <li>Apple Podcasts: the feed is not in Apple&rsquo;s directory, so
+        search will not find it. In <strong>Library</strong>, open the
+        <strong>&hellip;</strong> menu and choose <strong>Follow a Show by
+        URL</strong>. Most other apps have a similar add-by-URL
+        option.</li>
     </ol>
   </section>
 
@@ -87,17 +94,63 @@
 </div>
 
 <script>
-  var field = document.getElementById("feedurl");
-  field.value = new URL("feed.xml", location.href).href;
+  const field = document.getElementById('feedurl');
+  field.value = new URL('feed.xml', location.href).href;
 
-  document.getElementById("copy").addEventListener("click", function () {
-    var btn = this, old = btn.textContent;
-    var done = function (m) { btn.textContent = m; setTimeout(function(){ btn.textContent = old; }, 1800); };
+  const copyBtn = document.getElementById('copy');
+  const copyLabel = copyBtn.textContent;
+  let copyTimer = null;
+
+  /**
+   * Shows a message on the Copy button, then restores its label.
+   * @param {string} m The message.
+   */
+  const showCopied = function (m) {
+    copyBtn.textContent = m;
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function () {
+      copyBtn.textContent = copyLabel;
+    }, 1800);
+  };
+
+  copyBtn.addEventListener('click', function () {
+    const fallback = function () {
+      field.select();
+      showCopied('Select & copy');
+    };
     try {
-      navigator.clipboard.writeText(field.value).then(function(){ done("Copied"); },
-                                                      function(){ field.select(); done("Select & copy"); });
-    } catch (e) { field.select(); done("Select & copy"); }
+      navigator.clipboard.writeText(field.value).then(function () {
+        showCopied('Copied');
+      }, fallback);
+    } catch (e) {
+      fallback();
+    }
   });
+
+  /**
+   * Credit the feed builder adds for an entry with music: true and no
+   * music_credit (episodes 3-9). Keep in step with podcast-kit.
+   */
+  const DEFAULT_MUSIC_CREDIT = 'Music: intro and interludes from ' +
+      '\u201cDans la tentative d\u2019accomplir quelque chose\u201d by ' +
+      'Frederic Lardon feat. Laura Palm\u00e9e (CC0). Outro: ' +
+      '\u201cCrap Transition\u201d by Jesse Spillane, ' +
+      'https://freemusicarchive.org/music/Jesse_Spillane/' +
+      'Art_of_Presentation/' +
+      'Jesse_Spillane_-_Art_of_Presentation_-_04_Crap_Transition/ ' +
+      'licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); ' +
+      'trimmed, faded and mixed with narration.';
+
+  /**
+   * @param {!Object} e An entry from episodes.json.
+   * @return {string} Its music credit, or '' if it has no music.
+   */
+  const musicCredit = function (e) {
+    if (typeof e.music_credit === 'string' && e.music_credit) {
+      return e.music_credit;
+    }
+    return e.music === true ? DEFAULT_MUSIC_CREDIT : '';
+  };
 
   /**
    * Builds one episode article using text and attributes only.
@@ -127,7 +180,15 @@
     audio.setAttribute('controls', '');
     audio.setAttribute('preload', 'none');
     audio.setAttribute('src', e.file);
-    el.append(meta, title, desc, audio);
+    el.append(meta, title, desc);
+    const credit = musicCredit(e);
+    if (credit) {
+      const cr = document.createElement('p');
+      cr.className = 'epcredit';
+      cr.textContent = credit;
+      el.append(cr);
+    }
+    el.append(audio);
     return el;
   };
 

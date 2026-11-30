@@ -3,7 +3,8 @@
 *.wav
 .deploy-token
 
-# launchd agent carries absolute paths and the local username - keep it off the public repo
+# launchd agent carries absolute paths and the local username:
+# keep it off the public repo
 deploy/*.plist
 
 # test and lint caches
