@@ -133,5 +133,19 @@
     "chapters": "audio/ep012.chapters.json",
     "transcript": "audio/ep012.transcript.html",
     "vtt": "audio/ep012.vtt"
+  },
+  {
+    "no": 13,
+    "date": "2026-12-08",
+    "title": "Rain in Valencia, and creatine on one ruler",
+    "summary": "Three weeks in one episode: a cold, wet Valencia Marathon where the women's world record attempt came apart, CIM and Philadelphia course records, three-year EPO bans for Peres Jepchirchir and Veronica Loleo, the Santa Barbara half marathon findings, exertional rhabdomyolysis and what the cohort data show, a draft US definition of ultra-processed food, weather and marathon times, an 800 m world record forecast, a large review finding no injury benefit from stretching, creatine claims and kidney blood tests, two Valencia fuelling plans, a disputed 10 percent super-shoe economy claim, and a home-gym rack review.",
+    "file": "audio/ep013.mp3",
+    "bytes": 14183358,
+    "duration": "00:38:45",
+    "music": true,
+    "music_credit": "Music: \u201cFunk Breakbeat\u201d by Kulakovka (Pixabay).",
+    "chapters": "audio/ep013.chapters.json",
+    "transcript": "audio/ep013.transcript.html",
+    "vtt": "audio/ep013.vtt"
   }
 ]

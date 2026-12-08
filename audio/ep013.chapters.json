@@ -1,0 +1,49 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 101,
+      "title": "Racing and competition"
+    },
+    {
+      "startTime": 429,
+      "title": "Anti-doping and governance"
+    },
+    {
+      "startTime": 577,
+      "title": "Health and fitness news"
+    },
+    {
+      "startTime": 950,
+      "title": "Running science"
+    },
+    {
+      "startTime": 1280,
+      "title": "Hybrid and concurrent training"
+    },
+    {
+      "startTime": 1385,
+      "title": "Strength sports"
+    },
+    {
+      "startTime": 1658,
+      "title": "Fuelling"
+    },
+    {
+      "startTime": 1904,
+      "title": "Gear and technology"
+    },
+    {
+      "startTime": 2117,
+      "title": "Equipment"
+    },
+    {
+      "startTime": 2229,
+      "title": "Round-up"
+    }
+  ]
+}
