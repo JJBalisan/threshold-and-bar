@@ -1,0 +1,33 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 44,
+      "title": "Racing and competition"
+    },
+    {
+      "startTime": 216,
+      "title": "Labs in people who train"
+    },
+    {
+      "startTime": 491,
+      "title": "Running science"
+    },
+    {
+      "startTime": 657,
+      "title": "Gear and technology"
+    },
+    {
+      "startTime": 803,
+      "title": "Equipment"
+    },
+    {
+      "startTime": 820,
+      "title": "Round-up"
+    }
+  ]
+}

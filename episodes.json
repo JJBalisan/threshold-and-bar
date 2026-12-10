@@ -147,5 +147,19 @@
     "chapters": "audio/ep013.chapters.json",
     "transcript": "audio/ep013.transcript.html",
     "vtt": "audio/ep013.vtt"
+  },
+  {
+    "no": 14,
+    "date": "2026-12-10",
+    "title": "Lab flags, and how easy is easy",
+    "summary": "A short follow-up two days after the last episode: eight national records and record sub-three-hour depth at the Valencia Marathon, Jeannie Rice at 78 at the California International Marathon, the death of steeplechaser Frehiwot Gesese, why people who train get flagged on routine blood tests (creatinine, creatine kinase and the new ferritin thresholds, with the trials behind them), a small trial on how easy easy running needs to be, the argument over daily wearables, Suunto's file-import tool, and Lululemon leaving footwear. Includes a short excerpt, for commentary, from That Triathlon Show.",
+    "file": "audio/ep014.mp3",
+    "bytes": 5665770,
+    "duration": "00:15:05",
+    "music": true,
+    "music_credit": "Music: \u201cFunk Breakbeat\u201d by Kulakovka (Pixabay).",
+    "chapters": "audio/ep014.chapters.json",
+    "transcript": "audio/ep014.transcript.html",
+    "vtt": "audio/ep014.vtt"
   }
 ]
