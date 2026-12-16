@@ -13,8 +13,7 @@ uncaught error. Not pinned: message wording, empty-list handling beyond
 """
 
 import pytest
-
-from tests import test_tb_index as tb
+import test_tb_index as tb
 
 pytestmark = tb.pytestmark
 
