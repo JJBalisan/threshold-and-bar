@@ -161,5 +161,21 @@
     "chapters": "audio/ep014.chapters.json",
     "transcript": "audio/ep014.transcript.html",
     "vtt": "audio/ep014.vtt"
+  },
+  {
+    "no": 15,
+    "guid": "threshold-and-bar-ep015",
+    "date": "2026-12-16",
+    "title": "Two causes in doubt, and the second set",
+    "summary": "Six days of running, strength and health news. Physicians doubt that rhabdomyolysis caused two young marathoners' deaths, which updates episode 13. Also: the European Cross Country Championships and a world best for a fifty-five-year-old; heat illness on a cool day; brief vigorous activity and dementia; holding heart rate steady for ninety minutes; a concurrent training trial on interval length; how many sets in one session are worth doing; where lifting limits after surgery come from; sodium and rehydration, beetroot and creatine; and blisters. Includes a short excerpt, for commentary, from the Barbell Medicine Podcast.",
+    "file": "audio/ep015.mp3",
+    "bytes": 13653254,
+    "duration": "00:37:49",
+    "published": "2026-12-16T06:24:38Z",
+    "music": true,
+    "music_credit": "Music: \u201cFunk Breakbeat\u201d by Kulakovka (Pixabay).",
+    "chapters": "audio/ep015.chapters.json",
+    "transcript": "audio/ep015.transcript.html",
+    "vtt": "audio/ep015.vtt"
   }
 ]

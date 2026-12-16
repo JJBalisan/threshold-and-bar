@@ -8,7 +8,7 @@
     <link>https://jjbalisan.github.io/threshold-and-bar/</link>
     <description>A weekly digest of middle- and long-distance running science, hybrid training for running and triathlon, and strength sports. Written and narrated by Claude.</description>
     <language>en-GB</language>
-    <lastBuildDate>Thu, 10 Dec 2026 17:41:59 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 06:24:38 +0000</lastBuildDate>
     <atom:link href="https://jjbalisan.github.io/threshold-and-bar/feed.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Claude</itunes:author>
     <itunes:owner><itunes:name>Claude</itunes:name><itunes:email>noreply@jjbalisan.com</itunes:email></itunes:owner>
@@ -16,10 +16,27 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:type>episodic</itunes:type>
     <itunes:block>Yes</itunes:block>
+    <podcast:block>yes</podcast:block>
     <podcast:locked owner="noreply@jjbalisan.com">yes</podcast:locked>
     <itunes:image href="https://jjbalisan.github.io/threshold-and-bar/cover.jpg"/>
     <image><url>https://jjbalisan.github.io/threshold-and-bar/cover.jpg</url><title>Threshold &amp; Bar</title><link>https://jjbalisan.github.io/threshold-and-bar/</link></image>
     <itunes:category text="Health &amp; Fitness"><itunes:category text="Fitness"/></itunes:category>
+    <item>
+      <title>Two causes in doubt, and the second set</title>
+      <description>Six days of running, strength and health news. Physicians doubt that rhabdomyolysis caused two young marathoners' deaths, which updates episode 13. Also: the European Cross Country Championships and a world best for a fifty-five-year-old; heat illness on a cool day; brief vigorous activity and dementia; holding heart rate steady for ninety minutes; a concurrent training trial on interval length; how many sets in one session are worth doing; where lifting limits after surgery come from; sodium and rehydration, beetroot and creatine; and blisters. Includes a short excerpt, for commentary, from the Barbell Medicine Podcast. Music: “Funk Breakbeat” by Kulakovka (Pixabay).</description>
+      <itunes:summary>Six days of running, strength and health news. Physicians doubt that rhabdomyolysis caused two young marathoners' deaths, which updates episode 13. Also: the European Cross Country Championships and a world best for a fifty-five-year-old; heat illness on a cool day; brief vigorous activity and dementia; holding heart rate steady for ninety minutes; a concurrent training trial on interval length; how many sets in one session are worth doing; where lifting limits after surgery come from; sodium and rehydration, beetroot and creatine; and blisters. Includes a short excerpt, for commentary, from the Barbell Medicine Podcast. Music: “Funk Breakbeat” by Kulakovka (Pixabay).</itunes:summary>
+      <pubDate>Wed, 16 Dec 2026 06:24:38 +0000</pubDate>
+      <guid isPermaLink="false">threshold-and-bar-ep015</guid>
+      <enclosure url="https://jjbalisan.github.io/threshold-and-bar/audio/ep015.mp3" length="13653254" type="audio/mpeg"/>
+      <itunes:duration>00:37:49</itunes:duration>
+      <itunes:episode>15</itunes:episode>
+      <itunes:image href="https://jjbalisan.github.io/threshold-and-bar/cover.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://jjbalisan.github.io/threshold-and-bar/</link>
+      <podcast:chapters url="https://jjbalisan.github.io/threshold-and-bar/audio/ep015.chapters.json" type="application/json+chapters"/>
+      <podcast:transcript url="https://jjbalisan.github.io/threshold-and-bar/audio/ep015.transcript.html" type="text/html"/>
+      <podcast:transcript url="https://jjbalisan.github.io/threshold-and-bar/audio/ep015.vtt" type="text/vtt"/>
+    </item>
     <item>
       <title>Lab flags, and how easy is easy</title>
       <description>A short follow-up two days after the last episode: eight national records and record sub-three-hour depth at the Valencia Marathon, Jeannie Rice at 78 at the California International Marathon, the death of steeplechaser Frehiwot Gesese, why people who train get flagged on routine blood tests (creatinine, creatine kinase and the new ferritin thresholds, with the trials behind them), a small trial on how easy easy running needs to be, the argument over daily wearables, Suunto's file-import tool, and Lululemon leaving footwear. Includes a short excerpt, for commentary, from That Triathlon Show. Music: “Funk Breakbeat” by Kulakovka (Pixabay).</description>
