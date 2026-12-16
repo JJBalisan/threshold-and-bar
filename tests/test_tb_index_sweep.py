@@ -10,8 +10,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 import pytest
-
-from tests import test_tb_index as tb
+import test_tb_index as tb
 
 pytestmark = tb.pytestmark
 

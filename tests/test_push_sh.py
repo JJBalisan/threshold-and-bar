@@ -59,25 +59,13 @@ def _commit(clone, name):
 
 
 def _run(clone):
-    env = dict(os.environ)
-    env["GIT_CEILING_DIRECTORIES"] = str(clone.parent)
-    result = subprocess.run(
-        ["/bin/bash", str(clone / "deploy" / "push.sh")],
-        cwd=clone.parent,
-        env=env,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        check=False,
-    )
+    code, output = _run_raw(clone)
     lines = [
-        line
-        for line in result.stdout.splitlines()
-        if line.startswith(SCRIPT_LINES)
+        line for line in output.splitlines() if line.startswith(SCRIPT_LINES)
     ]
     header = HEADER.match(lines[0])
     assert header, lines[0]
-    return result.returncode, header.group(1), lines[1:]
+    return code, header.group(1), lines[1:]
 
 
 def test_nothing_to_push(repos):
@@ -125,7 +113,9 @@ def test_push_failure_exits_1(repos):
 def _run_raw(script_dir):
     """Runs push.sh from script_dir/deploy; returns code and full output."""
     env = dict(os.environ)
-    env["GIT_CEILING_DIRECTORIES"] = str(script_dir.parent)
+    env["GIT_CEILING_DIRECTORIES"] = str(script_dir.parent.parent)
+    env["GIT_ALLOW_PROTOCOL"] = "file"
+    env["GIT_TERMINAL_PROMPT"] = "0"
     result = subprocess.run(
         ["/bin/bash", str(script_dir / "deploy" / "push.sh")],
         cwd=script_dir.parent,
@@ -210,3 +200,39 @@ def test_diverged_main_is_not_blamed_on_ssh(repos):
         assert code == 1, out
         assert "diverged" in out.lower(), out
         assert _git("rev-parse", "main", cwd=clone) == episode
+
+
+def test_loose_script_cannot_use_enclosing_checkout(tmp_path):
+    outer = tmp_path / "outer"
+    _git("init", "-q", "-b", "main", str(outer), cwd=tmp_path)
+    loose = outer / "work" / "loose"
+    (loose / "deploy").mkdir(parents=True)
+    # Model a regression in which push.sh stays in its starting folder.
+    script = loose / "deploy" / "push.sh"
+    script.write_text(
+        'echo "=== 2026-01-01 00:00:00 UTC  probe"\n'
+        'git rev-parse --show-toplevel\n'
+    )
+    code, _ = _run_raw(loose)
+    assert code != 0
+    assert _run(loose)[0] != 0
+
+
+def test_https_push_failure_keeps_the_commit_local(repos):
+    bare, clone = repos
+    _commit(clone, "episode")
+    before = _git("rev-parse", "main", cwd=bare)
+    local = _git("rev-parse", "main", cwd=clone)
+    # File-only transports make Git refuse HTTPS before any network I/O.
+    _git(
+        "config",
+        "remote.origin.pushurl",
+        "https://example.invalid/feed",
+        cwd=clone,
+    )
+    code, out = _run_raw(clone)
+    assert code == 1, out
+    assert "PUSH FAILED" in out
+    assert "ok ->" not in out
+    assert _git("rev-parse", "main", cwd=clone) == local
+    assert _git("rev-parse", "main", cwd=bare) == before
