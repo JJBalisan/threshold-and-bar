@@ -7,11 +7,14 @@ repos:
   - repo: local
     hooks:
       - id: index-columns
-        name: Check the page fits 80 columns
+        name: Check hand-written files fit 80 columns
         language: python
         entry: python tests/test_index_columns.py
-        files: ^(index\.html|tests/test_index_columns\.py)$
-        pass_filenames: false
+        files: |
+          (?x)^(
+            .* \.(html|js|sh|md|ya?ml|toml) |
+            \.gitignore | \.editorconfig | tests/test_index_columns\.py
+          )$
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.10
     hooks:
