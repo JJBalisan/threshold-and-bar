@@ -106,7 +106,7 @@ def test_push_failure_exits_1(repos):
     assert lines == [
         "fetch failed, continuing",
         "pushing 1 commit(s)",
-        "PUSH FAILED (check: ssh -T git@github.com)",
+        "PUSH FAILED",
     ]
 
 
@@ -233,6 +233,40 @@ def test_https_push_failure_keeps_the_commit_local(repos):
     code, out = _run_raw(clone)
     assert code == 1, out
     assert "PUSH FAILED" in out
+    assert "HTTPS" in out and "sign in" in out
+    assert "ssh -T" not in out
     assert "ok ->" not in out
     assert _git("rev-parse", "main", cwd=clone) == local
     assert _git("rev-parse", "main", cwd=bare) == before
+
+
+def test_https_auth_failure_keeps_git_error(repos, monkeypatch):
+    _, clone = repos
+    _commit(clone, "episode")
+    _git(
+        "remote",
+        "set-url",
+        "--push",
+        "origin",
+        "https://example.invalid/feed",
+        cwd=clone,
+    )
+    # Only the push is simulated. Git still refuses all network transports.
+    stub = clone.parent / "fake-auth.sh"
+    stub.write_text(
+        "git() {\n"
+        '  if [[ "$1" == push ]]; then\n'
+        "    echo 'fatal: Authentication failed for test feed' >&2\n"
+        "    return 128\n"
+        "  fi\n"
+        '  command git "$@"\n'
+        "}\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setenv("BASH_ENV", str(stub))
+    code, out = _run_raw(clone)
+    assert code == 1, out
+    assert "fatal: Authentication failed for test feed" in out
+    assert "HTTPS" in out and "sign in" in out
+    assert "ssh -T" not in out
+    assert "example.invalid" not in out

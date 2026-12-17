@@ -25,6 +25,34 @@ err() {
 }
 
 #######################################
+# Suggests a check for the effective push destination. Never print the
+# URL here, since it may contain credentials. Multiple destinations can
+# use different transports, so leave those to Git's own diagnostics.
+#######################################
+push_failure() {
+  local url
+  url="$(git remote get-url --push --all origin 2> /dev/null)" || url=''
+  case "${url}" in
+    *$'\n'*) err "PUSH FAILED" ;;
+    https://*)
+      err "PUSH FAILED (HTTPS: if authentication failed, sign in again)"
+      ;;
+    ssh://* | git+ssh://* | ssh+git://*)
+      err "PUSH FAILED (check: ssh -T git@github.com)"
+      ;;
+    *://* | *::*) err "PUSH FAILED" ;;
+    *)
+      # Git also accepts scp-style SSH addresses, e.g. git@host:repo.
+      if [[ "${url}" =~ ^[^/:]+: ]]; then
+        err "PUSH FAILED (check: ssh -T git@github.com)"
+      else
+        err "PUSH FAILED"
+      fi
+      ;;
+  esac
+}
+
+#######################################
 # Pushes commits on main that origin does not have yet.
 # Globals:
 #   REPO
@@ -84,12 +112,12 @@ main() {
     [[ -n "${push_out}" ]] && err "${push_out}"
     # A stale origin/main (fetch failed) passes the divergence check above,
     # so a rejection can still land here; it is not an SSH problem.
-    if [[ "${push_out}" == *"(fetch first)"* \
-      || "${push_out}" == *"(non-fast-forward)"* ]]; then
+    if [[ "${push_out}" == *"(fetch first)"* ||
+      "${push_out}" == *"(non-fast-forward)"* ]]; then
       err "PUSH REJECTED: origin/main has moved on (non-fast-forward);" \
         "fetch, then rebase or merge by hand"
     else
-      err "PUSH FAILED (check: ssh -T git@github.com)"
+      push_failure
     fi
     exit 1
   fi
