@@ -40,10 +40,12 @@ push_failure() {
     ssh://* | git+ssh://* | ssh+git://*)
       err "PUSH FAILED (check: ssh -T git@github.com)"
       ;;
-    *://* | *::*) err "PUSH FAILED" ;;
+    *://*) err "PUSH FAILED" ;;
     *)
       # Git also accepts scp-style SSH addresses, e.g. git@host:repo.
-      if [[ "${url}" =~ ^[^/:]+: ]]; then
+      # Exclude helper::address without mistaking [::1] for a helper.
+      if [[ "${url}" =~ ^[^/:]+: &&
+        ! "${url}" =~ ^[a-zA-Z][a-zA-Z0-9+.-]*:: ]]; then
         err "PUSH FAILED (check: ssh -T git@github.com)"
       else
         err "PUSH FAILED"

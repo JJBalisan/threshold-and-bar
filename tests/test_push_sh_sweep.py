@@ -52,7 +52,12 @@ def test_rejected_push_after_failed_fetch_is_not_blamed_on_ssh(repos):
 
 
 @pytest.mark.parametrize(
-    "url", ["git@github.com:example/feed.git", "ssh://git@github.com/feed"]
+    "url",
+    [
+        "git@github.com:example/feed.git",
+        "ssh://git@github.com/feed",
+        "git@[::1]:feed",
+    ],
 )
 def test_ssh_push_failure_keeps_the_ssh_hint(repos, url):
     _, clone = repos
@@ -88,4 +93,14 @@ def test_push_url_rewrite_uses_effective_transport(repos):
     code, out = test_push_sh._run_raw(clone)
     assert code == 1, out
     assert "HTTPS" in out and "sign in" in out
+    assert "ssh -T" not in out
+
+
+def test_remote_helper_is_not_ssh(repos):
+    _, clone = repos
+    _commit(clone, "episode")
+    _git("config", "remote.origin.pushurl", "example::feed", cwd=clone)
+    code, out = test_push_sh._run_raw(clone)
+    assert code == 1, out
+    assert "PUSH FAILED" in out.splitlines()
     assert "ssh -T" not in out
