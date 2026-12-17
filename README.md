@@ -53,13 +53,15 @@ app is closed then it runs on next launch.
 
 If that push fails (SSH agent locked, offline), the commit stays local and
 `deploy/push.sh` pushes it on the next launchd run: Wednesday 20:30 and
-Thursday 09:00. The LaunchAgent plist lives in
-`~/Developer/active/launchd-jobs/threshold-and-bar/`.
+Thursday 09:00.
 
 If the catch-up push fails, read Git's error in the log first. For HTTPS
 authentication failures, sign in again. For SSH, check access with
 `ssh -T git@github.com`. The hint follows the push URL, which can differ
 from the fetch URL. If the remote branch moved, reconcile it by hand.
+
+The LaunchAgent plist lives in
+`~/Developer/active/launchd-jobs/threshold-and-bar/`.
 
 Publishing an episode (the scheduled task, `publish_episode.py` and `deploy/push.sh`)
 is the one exception to the branch-and-pull-request rule: episode commits go
