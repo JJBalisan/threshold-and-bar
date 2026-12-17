@@ -1,0 +1,54 @@
+name: Site checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.editorconfig
+            /.gitignore
+            /.pre-commit-config.yaml
+            /README.md
+            /index.html
+            /ruff.toml
+            /deploy/*.sh
+            /tests/*.js
+            /tests/test_tb_index*.py
+            /tests/test_index_columns.py
+            /.github/workflows/*.yml
+      - name: Install the test runner
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install pytest==9.1.1
+      - name: Check line widths and run the page against a synthetic feed
+        run: |
+          node --version
+          python3 tests/test_index_columns.py \
+            .editorconfig .gitignore .pre-commit-config.yaml README.md \
+            index.html ruff.toml deploy/*.sh tests/*.js \
+            tests/test_index_columns.py .github/workflows/*.yml
+          cat > episodes.json <<'JSON'
+          [{"no":1,"date":"2026-12-01","duration":"01:23",
+            "file":"audio/example.mp3","title":"Sample","summary":"Fixture.",
+            "music_credit":"Sample credit."}]
+          JSON
+          cat > feed.xml <<'XML'
+          <rss><channel><item>
+          <enclosure url="https://example.invalid/example.mp3"/>
+          <description>Fixture. Sample credit.</description>
+          </item></channel></rss>
+          XML
+          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests
