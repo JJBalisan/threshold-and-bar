@@ -96,10 +96,11 @@ def test_push_url_rewrite_uses_effective_transport(repos):
     assert "ssh -T" not in out
 
 
-def test_remote_helper_is_not_ssh(repos):
+@pytest.mark.parametrize("helper", ["example", "1h"])
+def test_remote_helper_is_not_ssh(repos, helper):
     _, clone = repos
     _commit(clone, "episode")
-    _git("config", "remote.origin.pushurl", "example::feed", cwd=clone)
+    _git("config", "remote.origin.pushurl", f"{helper}::feed", cwd=clone)
     code, out = test_push_sh._run_raw(clone)
     assert code == 1, out
     assert "PUSH FAILED" in out.splitlines()
