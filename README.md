@@ -63,11 +63,11 @@ from the fetch URL. If the remote branch moved, reconcile it by hand.
 The LaunchAgent plist lives in
 `~/Developer/active/launchd-jobs/threshold-and-bar/`.
 
-Publishing an episode (the scheduled task, `publish_episode.py` and `deploy/push.sh`)
-is the one exception to the branch-and-pull-request rule: episode commits go
-straight to `main`, because Pages serves the feed from `main` and an unmerged
-episode would not reach listeners. Code and config changes go through a pull
-request.
+Publishing an episode (the scheduled task, `publish_episode.py` and
+`deploy/push.sh`) is the one exception to the branch-and-pull-request rule:
+episode commits go straight to `main`, because Pages serves the feed from `main`
+and an unmerged episode would not reach listeners. Code and config changes go
+through a pull request.
 
 Until 24 September 2026 the digest was a Cowork cloud routine working through
 a mounted folder. That mount could not delete files, hence the old `gitsafe`

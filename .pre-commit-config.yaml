@@ -4,6 +4,17 @@
 # audio/ and the cover images are published media.
 exclude: ^(audio/|cover(-440)?\.jpg$|feed\.xml$)
 repos:
+  - repo: local
+    hooks:
+      - id: index-columns
+        name: Check hand-written files fit 80 columns
+        language: python
+        entry: python tests/test_index_columns.py
+        files: |
+          (?x)^(
+            .* \.(html|js|sh|md|ya?ml|toml) |
+            \.gitignore | \.editorconfig | tests/test_index_columns\.py
+          )$
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.16.10
     hooks:
