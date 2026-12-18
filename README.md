@@ -44,15 +44,18 @@ which derives the public base URL from the `origin` remote, so
 It switches to main, copies the MP3, appends episodes.json, rebuilds the
 feed, commits and pushes.
 
-Every publish passes `--keep 52`, so the feed and the page hold the
-newest 52 episodes, a year of Wednesdays (#16). Older ones are dropped
-from the tree, `episodes.json` and `feed.xml` in a commit of their own
-("Drop episodes A-B, keeping the newest 52"), and only once the kit's
-Proton Drive archive copy of each verifies; with the Drive not mounted
-nothing is dropped that week. Dropped MP3s stay in Git history: there
-is no history squash here. `tests/test_publish_keep.py` checks the
-command above carries the flag and, where the kit is installed, that a
-publish onto 59 episodes leaves the newest 52.
+The command passes `--keep 52`, so the feed and the page hold the
+newest 52 episodes, a year of Wednesdays (#16); the weekly scheduled
+task must pass it too (#37). Older ones are dropped from the tree,
+`episodes.json` and `feed.xml` in a commit of their own ("Drop episodes
+A-B, keeping the newest 52"), and only once the kit's Proton Drive
+archive copy of each verifies. With the Drive not mounted nothing is
+dropped that week; an episode that fails to verify stays, with every
+newer one (`keep_refused` in the publish JSON). Dropped MP3s stay in
+Git history: there is no history squash here.
+`tests/test_publish_keep.py` checks the command above carries the flag
+and, where the kit is installed, that a publish onto 59 episodes
+leaves the newest 52.
 
 ## How episodes get here
 
