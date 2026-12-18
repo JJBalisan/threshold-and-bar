@@ -28,6 +28,7 @@ jobs:
             /tests/*.js
             /tests/test_tb_index*.py
             /tests/test_index_columns.py
+            /tests/test_publish_keep.py
             /.github/workflows/*.yml
       - name: Install the test runner
         run: |
