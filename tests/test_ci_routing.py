@@ -50,7 +50,9 @@ def test_failed_setup_cleans_only_its_own_directory(workflow):
         stub = root / 'python3'
         stub.write_text('#!/bin/bash\n[[ "$1" == --version ]] || exit 42\n')
         stub.chmod(0o700)
-        env = dict(os.environ, RUNNER_TEMP=directory, PATH=f'{root}:/usr/bin')
+        env = dict(
+            os.environ, RUNNER_TEMP=directory, PATH=f'{root}:/usr/bin:/bin'
+        )
         result = subprocess.run(
             ['bash', '-c', script], env=env, cwd=root, check=False
         )
