@@ -10,7 +10,11 @@ permissions:
 
 jobs:
   site:
-    runs-on: ubuntu-24.04
+    runs-on: >-
+      ${{ fromJSON(vars.CI_RUNNER == 'self-hosted' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'push' &&
+      '["self-hosted","Linux","X64"]' || '["ubuntu-24.04"]') }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -26,21 +30,39 @@ jobs:
             /ruff.toml
             /deploy/*.sh
             /tests/*.js
+            /tests/test_ci_routing.py
             /tests/test_tb_index*.py
             /tests/test_index_columns.py
             /tests/test_publish_keep.py
             /.github/workflows/*.yml
-      - name: Install the test runner
+      - name: Run isolated site checks
+        env:
+          GIT_CONFIG_NOSYSTEM: "1"
+          GIT_CONFIG_GLOBAL: /dev/null
+          GIT_TERMINAL_PROMPT: "0"
+          PIP_NO_CACHE_DIR: "1"
+          PIP_CONFIG_FILE: /dev/null
+          PYTHONNOUSERSITE: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
         run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/python" -m pip install pytest==9.1.1
-      - name: Check line widths and run the page against a synthetic feed
-        run: |
+          set -euo pipefail
+          work=$(mktemp -d "$RUNNER_TEMP/checks.XXXXXXXX")
+          trap 'rm -rf -- "$work"' EXIT
+          export TMPDIR="$work"
+          export HOME="$work"
+          unset PYTHONPATH PYTHONHOME
+          python3 --version
+          python3 -m venv "$work/venv"
+          "$work/venv/bin/python" -m pip install pytest==9.1.1
+          unset NODE_OPTIONS NODE_PATH
           node --version
           python3 tests/test_index_columns.py \
             .editorconfig .gitignore .pre-commit-config.yaml README.md \
             index.html ruff.toml deploy/*.sh tests/*.js \
             tests/test_index_columns.py .github/workflows/*.yml
+          mkdir "$work/site"
+          cp -R . "$work/site"
+          cd "$work/site"
           cat > episodes.json <<'JSON'
           [{"no":1,"date":"2026-12-01","duration":"01:23",
             "file":"audio/example.mp3","title":"Sample","summary":"Fixture.",
@@ -52,4 +74,4 @@ jobs:
           <description>Fixture. Sample credit.</description>
           </item></channel></rss>
           XML
-          "$RUNNER_TEMP/venv/bin/python" -m pytest -q tests
+          "$work/venv/bin/python" -m pytest -q tests
