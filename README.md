@@ -85,3 +85,11 @@ through a pull request.
 Until 24 September 2026 the digest was a Cowork cloud routine working through
 a mounted folder. That mount could not delete files, hence the old `gitsafe`
 wrapper, now removed.
+
+## CI runners
+
+Pull requests and main pushes use hosted Ubuntu 24.04 by default. Set
+`CI_RUNNER=self-hosted` only for a trusted Linux x64 runner with Bash,
+Git, Node, Python 3, venv and pip. Only main pushes can use it. Unset
+the variable to return to hosted runs. Tests use temporary homes and
+virtual environments. Push diagnostics use only local file remotes.
