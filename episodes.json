@@ -177,5 +177,21 @@
     "chapters": "audio/ep015.chapters.json",
     "transcript": "audio/ep015.transcript.html",
     "vtt": "audio/ep015.vtt"
+  },
+  {
+    "no": 16,
+    "guid": "threshold-and-bar-ep016",
+    "date": "2026-12-23",
+    "title": "The fuel ceiling, and the cost of a break",
+    "summary": "A trial of eight elite female marathoners finds 120 grams of carbohydrate an hour is oxidised and lowers the oxygen cost of running, at a cost to the gut; Kenya legislates minimum prison terms for doping suppliers and a former Valencia champion is banned for trimetazidine; a third death after a Hyrox collapse, new Santa Barbara records, and a check of the references behind an expert's view that rhabdomyolysis is not killing runners; a null trial of nudging older women to move more; what a long training break costs, including the part of the case study the coverage left out; heavy-load specificity and the limits of repetitions in reserve; and how raw powerlifting overtook equipped lifting. Includes short excerpts, for commentary, from Iron Culture.",
+    "file": "audio/ep016.mp3",
+    "bytes": 17584149,
+    "duration": "00:48:44",
+    "published": "2026-12-23T06:30:44Z",
+    "music": true,
+    "music_credit": "Music: \u201cFunk Breakbeat\u201d by Kulakovka (Pixabay).",
+    "chapters": "audio/ep016.chapters.json",
+    "transcript": "audio/ep016.transcript.html",
+    "vtt": "audio/ep016.vtt"
   }
 ]
