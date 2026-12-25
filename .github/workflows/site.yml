@@ -4,17 +4,18 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   site:
+    # CI_RUNNER counts only while this repo is private: anyone can open a
+    # pull request on a public one, and it would run on that machine.
     runs-on: >-
-      ${{ fromJSON(vars.CI_RUNNER == 'self-hosted' &&
-      github.ref == 'refs/heads/main' &&
-      github.event_name == 'push' &&
-      '["self-hosted","Linux","X64"]' || '["ubuntu-24.04"]') }}
+      ${{ github.event.repository.private && vars.CI_RUNNER ||
+      'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -35,6 +36,25 @@ jobs:
             /tests/test_index_columns.py
             /tests/test_publish_keep.py
             /.github/workflows/*.yml
+      # setup-node v7.2.0. Hosted runners keep the Node they come with.
+      - name: Set up Node
+        if: runner.environment == 'self-hosted'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 22
+      - name: Require tools
+        run: |
+          missing=0
+          for tool in python3 git node; do
+            command -v "$tool" > /dev/null && continue
+            echo "::error::$tool is not installed on this runner"
+            missing=1
+          done
+          if ! python3 -c 'import ensurepip, venv'; then
+            echo "::error::python3-venv is not installed on this runner"
+            missing=1
+          fi
+          exit "$missing"
       - name: Run isolated site checks
         env:
           GIT_CONFIG_NOSYSTEM: "1"
@@ -74,4 +94,7 @@ jobs:
           <description>Fixture. Sample credit.</description>
           </item></channel></rss>
           XML
-          "$work/venv/bin/python" -m pytest -q tests
+          "$work/venv/bin/python" -m pytest -q \
+            tests/test_ci_routing.py tests/test_index_columns.py \
+            tests/test_publish_keep.py tests/test_tb_index.py \
+            tests/test_tb_index_select.py tests/test_tb_index_sweep.py

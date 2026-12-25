@@ -88,8 +88,12 @@ wrapper, now removed.
 
 ## CI runners
 
-Pull requests and main pushes use hosted Ubuntu 24.04 by default. Set
-`CI_RUNNER=self-hosted` only for a trusted Linux x64 runner with Bash,
-Git, Node, Python 3, venv and pip. Only main pushes can use it. Unset
-the variable to return to hosted runs. Tests use temporary homes and
-virtual environments. Push diagnostics use only local file remotes.
+Every run uses hosted Ubuntu 24.04 by default. While the repo is
+private, the repository variable `CI_RUNNER` sends every run to the
+runner with that label: Linux x64 with Bash, Git, Python 3 and
+python3-venv (the workflow sets up Node there). While the repo is
+public the variable is ignored. Never attach a runner to a public repo:
+a pull request can change the workflow itself. A missing tool fails the
+run by name. Unset the variable to return to hosted runs. Tests use
+temporary homes and virtual environments. Push diagnostics use only
+local file remotes. Name a new test file in one of the two workflows.

@@ -2,6 +2,7 @@
 
 import os
 import pathlib
+import shutil
 import subprocess
 import tempfile
 import textwrap
@@ -16,13 +17,46 @@ def workflow(request):
     return (ROOT / f'.github/workflows/{request.param}.yml').read_text()
 
 
+def test_missing_tools_fail_and_are_named(workflow, tmp_path):
+    script = workflow.split('- name: Require tools\n        run: |\n')[1]
+    script = textwrap.dedent(script.split('      - ')[0])
+    result = subprocess.run(
+        [shutil.which('bash'), '-e', '-c', script],
+        env={'PATH': str(tmp_path)},
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1
+    tools = ['python3', 'git', 'python3-venv']
+    if 'setup-node' in workflow:
+        tools.append('node')
+    for tool in tools:
+        assert f'::error::{tool} is not installed' in result.stdout
+
+
+def test_every_test_file_is_named_in_a_workflow():
+    tracked = subprocess.run(
+        ['git', 'ls-files', 'tests/test_*.py'],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.split()
+    named = ''
+    for name in ('push', 'site'):
+        text = (ROOT / f'.github/workflows/{name}.yml').read_text()
+        named += text.split(' -m pytest -q')[1]
+    assert tracked
+    assert [path for path in tracked if path not in named.split()] == []
+
+
 def test_runner(workflow):
     assert ' '.join(
         workflow.split('runs-on: ')[1].split('timeout-')[0].split()
     ) == (
-        ">- ${{ fromJSON(vars.CI_RUNNER == 'self-hosted' && "
-        "github.ref == 'refs/heads/main' && github.event_name == 'push' && "
-        """'["self-hosted","Linux","X64"]' || '["ubuntu-24.04"]') }}"""
+        '>- ${{ github.event.repository.private && vars.CI_RUNNER || '
+        "'ubuntu-24.04' }}"
     )
     assert 'persist-credentials: false' in workflow
     assert 'pull_request_target' not in workflow

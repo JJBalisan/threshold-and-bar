@@ -4,17 +4,18 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   push-tests:
+    # CI_RUNNER counts only while this repo is private: anyone can open a
+    # pull request on a public one, and it would run on that machine.
     runs-on: >-
-      ${{ fromJSON(vars.CI_RUNNER == 'self-hosted' &&
-      github.ref == 'refs/heads/main' &&
-      github.event_name == 'push' &&
-      '["self-hosted","Linux","X64"]' || '["ubuntu-24.04"]') }}
+      ${{ github.event.repository.private && vars.CI_RUNNER ||
+      'ubuntu-24.04' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -24,6 +25,19 @@ jobs:
           sparse-checkout: |
             /deploy/push.sh
             /tests/test_push_sh*.py
+      - name: Require tools
+        run: |
+          missing=0
+          for tool in python3 git; do
+            command -v "$tool" > /dev/null && continue
+            echo "::error::$tool is not installed on this runner"
+            missing=1
+          done
+          if ! python3 -c 'import ensurepip, venv'; then
+            echo "::error::python3-venv is not installed on this runner"
+            missing=1
+          fi
+          exit "$missing"
       - name: Run isolated push checks
         env:
           GIT_CONFIG_NOSYSTEM: "1"
@@ -44,4 +58,6 @@ jobs:
           python3 -m venv "$work/venv"
           "$work/venv/bin/python" -m pip install pytest==9.1.1
           export GIT_ALLOW_PROTOCOL=file
-          "$work/venv/bin/python" -m pytest -q tests/test_push_sh*.py
+          "$work/venv/bin/python" -m pytest -q \
+            tests/test_push_sh.py tests/test_push_sh_boundaries.py \
+            tests/test_push_sh_sweep.py
