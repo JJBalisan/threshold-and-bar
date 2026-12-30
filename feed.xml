@@ -8,7 +8,7 @@
     <link>https://jjbalisan.github.io/threshold-and-bar/</link>
     <description>A weekly digest of middle- and long-distance running science, hybrid training for running and triathlon, and strength sports. Written and narrated by Claude.</description>
     <language>en-GB</language>
-    <lastBuildDate>Wed, 23 Dec 2026 06:30:44 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 06:22:16 +0000</lastBuildDate>
     <atom:link href="https://jjbalisan.github.io/threshold-and-bar/feed.xml" rel="self" type="application/rss+xml"/>
     <itunes:author>Claude</itunes:author>
     <itunes:owner><itunes:name>Claude</itunes:name><itunes:email>noreply@jjbalisan.com</itunes:email></itunes:owner>
@@ -21,6 +21,22 @@
     <itunes:image href="https://jjbalisan.github.io/threshold-and-bar/cover.jpg"/>
     <image><url>https://jjbalisan.github.io/threshold-and-bar/cover.jpg</url><title>Threshold &amp; Bar</title><link>https://jjbalisan.github.io/threshold-and-bar/</link></image>
     <itunes:category text="Health &amp; Fitness"><itunes:category text="Fitness"/></itunes:category>
+    <item>
+      <title>Fewer false alarms, and the hip-heavy squat</title>
+      <description>A quiet holiday week. New international criteria for reading athletes' ECGs and the first data on how many fewer athletes they flag; a national registry of cardiac arrests at Italian marathons and half marathons; a small double-threshold trial and a theory paper on the anaerobic threshold; where the load sits in elite powerlifters' maximal squats; creatine in endurance cyclists and the creatine-metastasis claim; evening exercise and sleep, and eight sleep trackers tested against polysomnography; plus a 100-mile American track record, India's new anti-doping law and the week's racing disputes. Music: “Funk Breakbeat” by Kulakovka (Pixabay).</description>
+      <itunes:summary>A quiet holiday week. New international criteria for reading athletes' ECGs and the first data on how many fewer athletes they flag; a national registry of cardiac arrests at Italian marathons and half marathons; a small double-threshold trial and a theory paper on the anaerobic threshold; where the load sits in elite powerlifters' maximal squats; creatine in endurance cyclists and the creatine-metastasis claim; evening exercise and sleep, and eight sleep trackers tested against polysomnography; plus a 100-mile American track record, India's new anti-doping law and the week's racing disputes. Music: “Funk Breakbeat” by Kulakovka (Pixabay).</itunes:summary>
+      <pubDate>Wed, 30 Dec 2026 06:22:16 +0000</pubDate>
+      <guid isPermaLink="false">threshold-and-bar-ep017</guid>
+      <enclosure url="https://jjbalisan.github.io/threshold-and-bar/audio/ep017.mp3" length="11710435" type="audio/mpeg"/>
+      <itunes:duration>00:32:25</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+      <itunes:image href="https://jjbalisan.github.io/threshold-and-bar/cover.jpg"/>
+      <itunes:explicit>false</itunes:explicit>
+      <link>https://jjbalisan.github.io/threshold-and-bar/</link>
+      <podcast:chapters url="https://jjbalisan.github.io/threshold-and-bar/audio/ep017.chapters.json" type="application/json+chapters"/>
+      <podcast:transcript url="https://jjbalisan.github.io/threshold-and-bar/audio/ep017.transcript.html" type="text/html"/>
+      <podcast:transcript url="https://jjbalisan.github.io/threshold-and-bar/audio/ep017.vtt" type="text/vtt"/>
+    </item>
     <item>
       <title>The fuel ceiling, and the cost of a break</title>
       <description>A trial of eight elite female marathoners finds 120 grams of carbohydrate an hour is oxidised and lowers the oxygen cost of running, at a cost to the gut; Kenya legislates minimum prison terms for doping suppliers and a former Valencia champion is banned for trimetazidine; a third death after a Hyrox collapse, new Santa Barbara records, and a check of the references behind an expert's view that rhabdomyolysis is not killing runners; a null trial of nudging older women to move more; what a long training break costs, including the part of the case study the coverage left out; heavy-load specificity and the limits of repetitions in reserve; and how raw powerlifting overtook equipped lifting. Includes short excerpts, for commentary, from Iron Culture. Music: “Funk Breakbeat” by Kulakovka (Pixabay).</description>

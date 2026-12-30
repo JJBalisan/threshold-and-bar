@@ -1,0 +1,53 @@
+{
+  "version": "1.2.0",
+  "chapters": [
+    {
+      "startTime": 0,
+      "title": "Introduction"
+    },
+    {
+      "startTime": 72.66,
+      "title": "Racing and competition"
+    },
+    {
+      "startTime": 408.19,
+      "title": "Doping and governance"
+    },
+    {
+      "startTime": 544.065,
+      "title": "Reading the athlete E C G"
+    },
+    {
+      "startTime": 806.263,
+      "title": "Cardiac arrest at road races"
+    },
+    {
+      "startTime": 908.068,
+      "title": "Running science"
+    },
+    {
+      "startTime": 1185.445,
+      "title": "Strength sports"
+    },
+    {
+      "startTime": 1331.059,
+      "title": "Protein and creatine"
+    },
+    {
+      "startTime": 1532.896,
+      "title": "Kidney tests after long races"
+    },
+    {
+      "startTime": 1603.982,
+      "title": "Sleep, timing and the trackers"
+    },
+    {
+      "startTime": 1762.737,
+      "title": "Gear and technology"
+    },
+    {
+      "startTime": 1850.911,
+      "title": "Round-up"
+    }
+  ]
+}

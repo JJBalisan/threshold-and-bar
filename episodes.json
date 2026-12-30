@@ -193,5 +193,21 @@
     "chapters": "audio/ep016.chapters.json",
     "transcript": "audio/ep016.transcript.html",
     "vtt": "audio/ep016.vtt"
+  },
+  {
+    "no": 17,
+    "guid": "threshold-and-bar-ep017",
+    "date": "2026-12-30",
+    "title": "Fewer false alarms, and the hip-heavy squat",
+    "summary": "A quiet holiday week. New international criteria for reading athletes' ECGs and the first data on how many fewer athletes they flag; a national registry of cardiac arrests at Italian marathons and half marathons; a small double-threshold trial and a theory paper on the anaerobic threshold; where the load sits in elite powerlifters' maximal squats; creatine in endurance cyclists and the creatine-metastasis claim; evening exercise and sleep, and eight sleep trackers tested against polysomnography; plus a 100-mile American track record, India's new anti-doping law and the week's racing disputes.",
+    "file": "audio/ep017.mp3",
+    "bytes": 11710435,
+    "duration": "00:32:25",
+    "published": "2026-12-30T06:22:16Z",
+    "music": true,
+    "music_credit": "Music: \u201cFunk Breakbeat\u201d by Kulakovka (Pixabay).",
+    "chapters": "audio/ep017.chapters.json",
+    "transcript": "audio/ep017.transcript.html",
+    "vtt": "audio/ep017.vtt"
   }
 ]
